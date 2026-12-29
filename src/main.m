@@ -3,6 +3,7 @@
 #import <AppKit/AppKit.h>
 #import <ServiceManagement/ServiceManagement.h>
 #import <CommonCrypto/CommonDigest.h>
+#include <os/log.h>
 #include <sys/file.h>
 #include <sys/stat.h>
 #include "keyspan.h"
@@ -23,7 +24,7 @@ static NSString *ownFolder(void) { return support(@"Keyspan Serial"); }
 static BOOL gVerbose;
 static void logLine(const char *line) {
 	if (gVerbose) { printf("%s\n", line); fflush(stdout); }
-	else NSLog(@"%s", line);
+	else os_log(OS_LOG_DEFAULT, "%{public}s", line);
 }
 
 // Only one copy can run the adapters. The lock goes away with the process

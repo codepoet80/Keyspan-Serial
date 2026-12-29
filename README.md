@@ -28,6 +28,10 @@ These adapters need their firmware each time they are plugged in. Keyspan allows
 - Apps can't read or set the handshake lines (DTR, RTS, CTS) one by one. The outputs are on while an app has the port open. Hardware (CTS) flow control works on what the Mac sends.
 - Apps can't send a break.
 
+## If something goes wrong
+
+The app writes what it does to the system log: `log show --last 10m --predicate 'process=="KeyspanSerial"'`
+
 ## Build
 
 `make` builds the app for Intel and Apple silicon; it needs only Xcode's command line tools. `make test` tries the adapters that are plugged in, through their internal loopback. `tests/cable.py` sends data through a cable between the two sockets of a USA-28X. The app itself also has a command line: `KeyspanSerial --list`, `--test` or `--run`.
