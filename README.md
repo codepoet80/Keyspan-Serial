@@ -8,11 +8,13 @@ Runs old Keyspan USB serial adapters on a current Mac. macOS has no driver for t
 | USA-28X | 2 × Mac mini-DIN-8 | tried with a real one |
 | USA-28XA, USA-28XB | 2 × Mac mini-DIN-8 | should work: the same as the USA-28X to Linux. Not tried |
 
+The app is built for Intel and Apple silicon, for macOS 11 or later. So far it has only been tried on an Intel Mac: if you use it on Apple silicon, please [tell us how it goes](https://github.com/codepoet80/Keyspan-Serial/issues). A Mac laptop may ask whether to allow the adapter to connect.
+
 It was written to connect an Apple Newton, and has been used with a MessagePad 2100. Other serial devices should work too, up to the limits below.
 
 ## Use
 
-Open the app and plug in the adapter. Each socket gets a port, listed in the menu.
+Download the app from [Releases](https://github.com/codepoet80/Keyspan-Serial/releases). Open the app and plug in the adapter. Each socket gets a port, listed in the menu.
 
 - The ports are links in `~/Library/Application Support/Serial Ports`, such as `Keyspan USA-28X Port 1`.
 - macOS doesn't list them with its own serial ports, so most apps don't show them in their menus. Choose a port in the menu to copy its path, and paste that where the app lets you type one. For example: `screen "$HOME/Library/Application Support/Serial Ports/Keyspan USA-19H" 9600`
