@@ -12,6 +12,8 @@ The app is built for Intel and Apple silicon, for macOS 11 or later. Most of the
 
 It was written to connect an Apple Newton, and has been used with a MessagePad 2100. Other serial devices should work too, up to the limits below.
 
+<img width="3243" height="2502" alt="KeySpanAdapters" src="https://github.com/user-attachments/assets/a561d690-6789-46f9-b782-798342b2415f" />
+
 ## Use
 
 Download the app from [Releases](https://github.com/codepoet80/Keyspan-Serial/releases). Open the app and plug in the adapter. Each socket gets a port, listed in the menu.
