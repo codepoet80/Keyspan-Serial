@@ -1,5 +1,7 @@
 # make          build "build/Keyspan Serial.app" for Intel and Apple silicon, signed only for this Mac
+# make release  sign it with your Developer ID and have Apple notarize it (NOTARY: a notarytool keychain profile)
 # make test     try the adapters that are plugged in, through their internal loopback
+NOTARY = notary
 USB   = build/libusb-1.0.30
 APP   = build/Keyspan Serial.app
 FLAGS = -arch x86_64 -arch arm64 -mmacosx-version-min=11.0 -O2 -g
@@ -10,6 +12,7 @@ all: app
 app: build/KeyspanSerial src/Info.plist
 	mkdir -p "$(APP)/Contents/MacOS"
 	cp build/KeyspanSerial "$(APP)/Contents/MacOS/"
+	strip -S "$(APP)/Contents/MacOS/KeyspanSerial"
 	cp src/Info.plist "$(APP)/Contents/"
 	codesign --force --sign - "$(APP)"
 
@@ -25,8 +28,17 @@ build/main.o: src/main.m src/keyspan.h $(USB)/libusb/core.c
 build/KeyspanSerial: $(OBJS)
 	clang $(FLAGS) $(OBJS) -framework AppKit -framework ServiceManagement -framework IOKit -framework Security -o $@
 
+signed: app
+	codesign --force --options runtime --timestamp --sign "Developer ID Application" "$(APP)"
+	codesign --verify --strict "$(APP)"
+	cd build && ditto -c -k --keepParent "Keyspan Serial.app" KeyspanSerial.zip
+release: signed
+	xcrun notarytool submit build/KeyspanSerial.zip --keychain-profile "$(NOTARY)" --wait
+	xcrun stapler staple "$(APP)"
+	cd build && ditto -c -k --keepParent "Keyspan Serial.app" KeyspanSerial.zip
+
 test: app
 	"$(APP)/Contents/MacOS/KeyspanSerial" --test
 clean:
 	rm -rf build
-.PHONY: all app test clean
+.PHONY: all app signed release test clean

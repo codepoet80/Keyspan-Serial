@@ -8,7 +8,7 @@ Runs old Keyspan USB serial adapters on a current Mac. macOS has no driver for t
 | USA-28X | 2 × Mac mini-DIN-8 | tried with a real one |
 | USA-28XA, USA-28XB | 2 × Mac mini-DIN-8 | should work: the same as the USA-28X to Linux. Not tried |
 
-It was written to connect an Apple Newton. Other serial devices should work too, up to the limits below.
+It was written to connect an Apple Newton, and has been used with a MessagePad 2100. Other serial devices should work too, up to the limits below.
 
 ## Use
 
