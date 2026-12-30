@@ -12,7 +12,7 @@ The app is built for Intel and Apple silicon, for macOS 11 or later. Most of the
 
 It was written to connect an Apple Newton, and has been used with a MessagePad 2100. Other serial devices should work too, up to the limits below.
 
-<img width="3243" height="2502" alt="KeySpanAdapters" src="https://github.com/user-attachments/assets/a561d690-6789-46f9-b782-798342b2415f" />
+<img width="960" height="686" alt="macos-keyspanserial" src="https://github.com/user-attachments/assets/6dbbfb39-95ee-424c-a694-7dd314ec62b3" />
 
 ## Use
 
