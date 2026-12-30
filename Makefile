@@ -9,11 +9,12 @@ LIBUSB = core descriptor hotplug io strerror sync os/darwin_usb os/events_posix 
 OBJS  = $(patsubst %,build/usb/%.o,$(LIBUSB)) build/keyspan.o build/main.o
 
 all: app
-app: build/KeyspanSerial src/Info.plist
-	mkdir -p "$(APP)/Contents/MacOS"
+app: build/KeyspanSerial src/Info.plist src/AppIcon.icns
+	mkdir -p "$(APP)/Contents/MacOS" "$(APP)/Contents/Resources"
 	cp build/KeyspanSerial "$(APP)/Contents/MacOS/"
 	strip -S "$(APP)/Contents/MacOS/KeyspanSerial"
 	cp src/Info.plist "$(APP)/Contents/"
+	cp src/AppIcon.icns "$(APP)/Contents/Resources/"
 	codesign --force --sign - "$(APP)"
 
 $(USB)/libusb/core.c:
