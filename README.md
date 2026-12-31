@@ -10,7 +10,7 @@ Runs old Keyspan USB serial adapters on a current Mac. macOS has no driver for t
 
 The app is built for Intel and Apple silicon, for macOS 11 or later. Most of the testing was on an Intel Mac. On Apple silicon (a MacBook Pro with M4) the app runs and its adapter test passes; if you use it there with a serial device, please [tell us how it goes](https://github.com/codepoet80/Keyspan-Serial/issues).
 
-It was written to connect an Apple Newton, and has been used with a MessagePad 2100. Other serial devices should work too, up to the limits below.
+It was written to connect an Apple Newton, and has been used with a MessagePad 2100, and with an ImageWriter II through [its own printer driver](https://github.com/codepoet80/Apple-ImageWriter2-ModernMac). Other serial devices should work too, up to the limits below.
 
 <img width="960" height="686" alt="macos-keyspanserial" src="https://github.com/user-attachments/assets/6dbbfb39-95ee-424c-a694-7dd314ec62b3" />
 
