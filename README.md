@@ -8,7 +8,7 @@ Runs old Keyspan USB serial adapters on a current Mac. macOS has no driver for t
 | USA-28X | 2 × Mac mini-DIN-8 | tried with a real one |
 | USA-28XA, USA-28XB | 2 × Mac mini-DIN-8 | should work: the same as the USA-28X to Linux. Not tried |
 
-The app is built for Intel and Apple silicon, for macOS 11 or later. Most of the testing was on an Intel Mac. On Apple silicon (a MacBook Pro with M4) the app runs and its adapter test passes; if you use it there with a serial device, please [tell us how it goes](https://github.com/codepoet80/Keyspan-Serial/issues).
+The app is built for Intel and Apple silicon, for macOS 11 or later. Most of the testing was on an Intel Mac. On Apple silicon (a MacBook Pro with M4) the app runs, its adapter test passes, and it has printed on an ImageWriter II; if you use it there with another serial device, please [tell us how it goes](https://github.com/codepoet80/Keyspan-Serial/issues).
 
 It was written to connect an Apple Newton, and has been used with a MessagePad 2100, and with an ImageWriter II through [its own printer driver](https://github.com/codepoet80/Apple-ImageWriter2-ModernMac). Other serial devices should work too, up to the limits below.
 
