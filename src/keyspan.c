@@ -56,7 +56,7 @@ typedef struct {
 	struct adapter *owner;
 	int index;
 	int master;				// our end of the pseudo-terminal
-	char name[64], device[32], link[1024];
+	char name[64], device[32], link[1024], sharedLink[1024];
 	pthread_t rx, tx;
 	volatile int isOpen, baud;
 	tcflag_t cflag;
@@ -80,7 +80,7 @@ typedef struct adapter {
 static libusb_context *gUSB;
 static adapter *gAdapters[MAX_ADAPTERS];
 static pthread_mutex_t gLock = PTHREAD_MUTEX_INITIALIZER;	// gAdapters
-static char gLinks[900], gFirmware[900];
+static char gLinks[900], gSharedLinks[900], gFirmware[900];
 static const ks_firmware *volatile gMissing;
 static ks_log gLog;
 
@@ -387,6 +387,7 @@ static void closeAdapter(adapter *a) {
 		pthread_join(p->rx, NULL);
 		pthread_join(p->tx, NULL);
 		unlink(p->link);
+		unlink(p->sharedLink);
 		close(p->master);
 		if (!a->gone) setup(p, 9600, CLOSE, 0, 0);
 		say("%s: removed", p->name);
@@ -401,6 +402,12 @@ static int nameTaken(const char *name) {
 		for (int j = 0; gAdapters[i] && j < gAdapters[i]->m->sockets; ++j)
 			if (strcmp(gAdapters[i]->ports[j].name, name) == 0) return 1;
 	return 0;
+}
+
+static void makeLink(const char *device, const char *link) {
+	struct stat s;
+	if (lstat(link, &s) == 0 && S_ISLNK(s.st_mode)) unlink(link);
+	if (symlink(device, link)) say("%s: %s", link, strerror(errno));
 }
 
 static int openAdapter(int slot, libusb_device *device, const model *m) {
@@ -432,17 +439,17 @@ static int openAdapter(int slot, libusb_device *device, const model *m) {
 		}
 		if (openpty(&p->master, &slave, p->device, NULL, NULL)) {
 			say("%s: no pseudo-terminal: %s", p->name, strerror(errno));
-			while (--i >= 0) { close(a->ports[i].master); unlink(a->ports[i].link); }
+			while (--i >= 0) { close(a->ports[i].master); unlink(a->ports[i].link); unlink(a->ports[i].sharedLink); }
 			libusb_release_interface(a->usb, 0); libusb_close(a->usb); free(a);
 			return -1;
 		}
 		close(slave);
 		fcntl(p->master, F_SETFL, O_NONBLOCK);
 		fcntl(p->master, F_SETFD, FD_CLOEXEC);
-		struct stat s;
 		snprintf(p->link, sizeof p->link, "%s/%s", gLinks, p->name);
-		if (lstat(p->link, &s) == 0 && S_ISLNK(s.st_mode)) unlink(p->link);
-		if (symlink(p->device, p->link)) say("%s: %s", p->link, strerror(errno));
+		snprintf(p->sharedLink, sizeof p->sharedLink, "%s/%s", gSharedLinks, p->name);
+		makeLink(p->device, p->link);
+		makeLink(p->device, p->sharedLink);
 	}
 	pthread_create(&a->status, NULL, statusLoop, a);
 	for (int i = 0; i < m->sockets; ++i) {
@@ -547,9 +554,10 @@ int ks_test(int index, int baud) {
 	return result;
 }
 
-int ks_start(const char *linkFolder, const char *firmwareFolder, ks_log log) {
+int ks_start(const char *linkFolder, const char *sharedLinkFolder, const char *firmwareFolder, ks_log log) {
 	gLog = log;
 	snprintf(gLinks, sizeof gLinks, "%s", linkFolder);
+	snprintf(gSharedLinks, sizeof gSharedLinks, "%s", sharedLinkFolder);
 	snprintf(gFirmware, sizeof gFirmware, "%s", firmwareFolder);
 	return libusb_init(&gUSB);
 }

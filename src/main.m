@@ -19,6 +19,8 @@ static NSString *support(NSString *name) {
 }
 
 static NSString *linkFolder(void) { return support(@"Serial Ports"); }		// for any program that offers serial ports
+// The same links again, where programs that run as another user can find them: printing is one, for the ImageWriter driver
+static NSString *const kSharedLinkFolder = @"/Users/Shared/Serial Ports";
 static NSString *ownFolder(void) { return support(@"Keyspan Serial"); }
 
 static BOOL gVerbose;
@@ -36,12 +38,19 @@ static BOOL lockOut(void) {
 // After a crash the links are still there, and the pseudo-terminal could by now belong to another program
 static void removeOldLinks(void) {
 	NSFileManager *files = NSFileManager.defaultManager;
-	for (NSString *name in [files contentsOfDirectoryAtPath:linkFolder() error:NULL]) {
-		struct stat s;
-		NSString *path = [linkFolder() stringByAppendingPathComponent:name];
-		if ([name hasPrefix:@"Keyspan "] && lstat(path.fileSystemRepresentation, &s) == 0 && S_ISLNK(s.st_mode))
-			unlink(path.fileSystemRepresentation);
-	}
+	for (NSString *folder in @[linkFolder(), kSharedLinkFolder])
+		for (NSString *name in [files contentsOfDirectoryAtPath:folder error:NULL]) {
+			struct stat s;
+			NSString *path = [folder stringByAppendingPathComponent:name];
+			if ([name hasPrefix:@"Keyspan "] && lstat(path.fileSystemRepresentation, &s) == 0 && S_ISLNK(s.st_mode) && s.st_uid == getuid())
+				unlink(path.fileSystemRepresentation);
+		}
+}
+
+// Anyone may add links, but only remove their own, as in /tmp
+static void makeSharedLinkFolder(void) {
+	const char *path = kSharedLinkFolder.fileSystemRepresentation;
+	if (mkdir(path, 0755) == 0) chmod(path, 01777);
 }
 
 static BOOL saveFirmware(NSData *data, const ks_firmware *wanted) {
@@ -242,8 +251,9 @@ int main(int argc, const char *argv[]) {
 			if (isCommand) { fprintf(stderr, "Keyspan Serial is already running\n"); return 2; }
 			return 0;
 		}
+		makeSharedLinkFolder();
 		removeOldLinks();
-		if (ks_start(linkFolder().fileSystemRepresentation, ownFolder().fileSystemRepresentation, logLine)) return 1;
+		if (ks_start(linkFolder().fileSystemRepresentation, kSharedLinkFolder.fileSystemRepresentation, ownFolder().fileSystemRepresentation, logLine)) return 1;
 		if (isCommand) return commandLine(command);
 		NSApplication *app = NSApplication.sharedApplication;
 		App *delegate = [App new];

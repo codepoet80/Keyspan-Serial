@@ -19,6 +19,7 @@ It was written to connect an Apple Newton, and has been used with a MessagePad 2
 Download the app from [Releases](https://github.com/codepoet80/Keyspan-Serial/releases). Open the app and plug in the adapter. Each socket gets a port, listed in the menu.
 
 - The ports are links in `~/Library/Application Support/Serial Ports`, such as `Keyspan USA-28X Port 1`.
+- The same links are in `/Users/Shared/Serial Ports`, for programs that can't see into your home folder, such as [printer drivers](https://github.com/codepoet80/Apple-ImageWriter2-ModernMac).
 - macOS doesn't list them with its own serial ports, so most apps don't show them in their menus. Choose a port in the menu to copy its path, and paste that where the app lets you type one. For example: `screen "$HOME/Library/Application Support/Serial Ports/Keyspan USA-19H" 9600`
 
 **For developers:** to list these ports in your app, add the links in that folder that lead to a character device. The folder isn't meant for Keyspan alone; any program that offers serial ports can put links there.

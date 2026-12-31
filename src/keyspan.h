@@ -20,7 +20,7 @@ typedef struct {
 
 typedef void (*ks_log)(const char *line);
 
-int ks_start(const char *linkFolder, const char *firmwareFolder, ks_log log);	// 0 if it can run
+int ks_start(const char *linkFolder, const char *sharedLinkFolder, const char *firmwareFolder, ks_log log);	// 0 if it can run
 int ks_scan(void);		// find new adapters, forget those unplugged; call every second or two. Returns the number of sockets
 int ks_ports(ks_port_info *list, int max);
 const ks_firmware *ks_missing_firmware(void);	// an adapter is waiting for this file, or NULL
